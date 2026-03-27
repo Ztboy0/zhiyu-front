@@ -5,6 +5,9 @@ import routes from "./config/route";
 import Vant from 'vant';
 import 'vant/lib/index.css';
 import '../global.css'
+import {initCurrentUserState} from "./states/user";
+
+initCurrentUserState();
 
 const app = createApp(App);
 app.use(Vant);

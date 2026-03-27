@@ -15,8 +15,8 @@ import {onMounted, ref} from "vue";
 import {getCurrentUser} from "../services/user";
 import myAxios from "../plugins/myAxios";
 import {Toast} from "vant";
-import {getCurrentUserState} from "../states/user";
-import {currentID} from "../states/currentID";
+import {getCurrentUserState, setCurrentUserState} from "../states/user";
+import {currentID, setcurrentID} from "../states/currentID";
 
 
 const user = ref();
@@ -27,13 +27,16 @@ onMounted(async () => {
   user.value = await getCurrentUser();
 })
 
-const logout = () => {
-  const res = myAxios.post('/user/logout?id='+currentID.value)
+const logout = async () => {
+  const res = await myAxios.post('/user/logout?id='+currentID.value)
   console.log(res.data, '用户注销');
   console.log(res.code, '退出码');
-  if (res.code === undefined  ) {
+  if (res.code === 0) {
     Toast.success('注销成功！');
-    // 跳转到之前的页面
+    setCurrentUserState(null as any);
+    setcurrentID(0);
+    localStorage.removeItem('currentUser');
+    localStorage.removeItem('currentID');
     router.push({
       path: '/user/login'
     });

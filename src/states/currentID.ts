@@ -1,7 +1,13 @@
-import {UserType} from "../models/user";
 import {ref} from "vue";
-//存储获取到的用户信息
-const currentID = ref<number>()
+
+const currentID = ref<number>(Number(localStorage.getItem('currentID')) || 0)
+
+const setcurrentID = (id: number) => {
+    currentID.value = id;
+    localStorage.setItem('currentID', String(id));
+}
+
 export {
-    currentID
+    currentID,
+    setcurrentID
 }

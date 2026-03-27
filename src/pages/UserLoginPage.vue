@@ -45,7 +45,6 @@ import myAxios from "../plugins/myAxios";
 import {Toast} from "vant";
 import {getCurrentUserState, setCurrentUserState} from "../states/user";
 import {currentID, setcurrentID} from "../states/currentID";
-// import {setcurrentID} from "../states/currentID";
 import logo from '../assets/logo.png'
 const router = useRouter();
 const route = useRoute();
@@ -61,7 +60,7 @@ const onSubmit = async () => {
   if (res.code === 0 && res.data) {
     Toast.success('登录成功！');
     // 跳转到之前的页面
-    currentID.value=res.data.id;
+    setcurrentID(res.data.id);
     console.log("res.data:"+ res.data)
     const Rest = await myAxios.get('/user/current?id='+currentID.value);
     // alert(Rest.data.userAccount)

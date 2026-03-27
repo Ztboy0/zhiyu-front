@@ -38,7 +38,7 @@
     <!--右滑-->
   <template #right>
     <!--加入-->
-    <van-button square text="加入" type="primary" v-if="team.userId !== currentUser?.id &&!team.hasJoin "
+    <van-button square text="加入" type="primary" v-if="team.userId !== currentUser?.id && !hasJoin(team.id)"
                   @click="preJoinTeam(team)" class="lr_btn"/>
 
 
@@ -95,16 +95,23 @@ onMounted(async () => {
 })
 let TM: TeamType;
 const hasJoin = (id: number) => {
+  if (!currentUser.value) {
+    return false;
+  }
   for (let team of props.teamList) {
     if (team.id === id) {
       TM = team;
     }
+  }
+  if (!TM || !TM.userVOS) {
+    return false;
   }
   for (let user of TM.userVOS) {
     if (user.id == currentUser.value.id) {
       return true;
     }
   }
+  return false;
 }
 
 const preJoinTeam = (team: TeamType) => {
